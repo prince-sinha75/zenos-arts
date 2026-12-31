@@ -99,10 +99,15 @@ const fallback=[['Realistic','child','Girl'],['Anime','romance','Snowfall'],['Cu
   src:'Art%20images/'+folder+'/'+name+'.jpeg',category
  })))
 function showGallery(items){build([...items,mainImage])}
-if(location.protocol==='file:')showGallery(fallback)
+const onPages=location.hostname.endsWith('.github.io')
+if(onPages||location.protocol==='file:')showGallery(fallback)
 else fetch('/art').then(r=>r.json()).then(items=>showGallery(Array.isArray(items)&&items.length?items:fallback),()=>showGallery(fallback))
 const form=$('form'),submit=$('form button'),statusText=$('output')
 const draft=$('#emailDraft')
+if(onPages){
+ submit.textContent='Open email draft ↗'
+ statusText.textContent='Review your message and press Send in your email app.'
+}
 draft.onclick=()=>{
  const {name,email,subject,type,message}=Object.fromEntries(new FormData(form))
  const body=[message,'','Artwork type: '+type,'Name: '+name,'Email: '+email].join('\r\n')
@@ -111,6 +116,11 @@ draft.onclick=()=>{
 form.onsubmit=async e=>{
  e.preventDefault()
  if(submit.disabled)return
+ if(onPages){
+  statusText.textContent='Press Send in your email app. If it did not open, email zenos4uu@gmail.com.'
+  draft.click()
+  return
+ }
  submit.disabled=true
  draft.hidden=true
  statusText.textContent='Sending…'
