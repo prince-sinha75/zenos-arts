@@ -1,0 +1,68 @@
+﻿*{box-sizing:border-box}
+:root{--paper:#f7f3ea;--ink:#28241f;--brown:#876447;scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px Arial,sans-serif}
+body:after,.sheet:after{content:"";position:absolute;inset:0;background:url("grain.svg");pointer-events:none;opacity:.17;mix-blend-mode:multiply}
+body:after{position:fixed;z-index:10;opacity:.08}
+header,nav,aside,footer,.btn,.controls,small,#filters{display:flex;align-items:center;gap:22px}
+header,footer{padding:0 6%;justify-content:space-between;height:84px;border-bottom:1px solid #54392025}
+header{position:sticky;top:0;background:#f7f3eaf2;z-index:4}
+.signature{font:italic 30px "Segoe Script","Brush Script MT",Georgia;letter-spacing:-2px}
+a,button{color:inherit;text-decoration:none;transition:.3s;cursor:pointer}
+button{font:inherit;background:none;border:none;padding:0}
+nav{gap:3vw;font-size:14px}
+a:hover,button:hover,em{color:var(--brown)}
+svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.85}
+section{position:relative;padding:9vw 8%;border-bottom:1px solid #54392030}
+#about,#contact,article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw}
+small{font:600 11px Arial;letter-spacing:.21em;text-transform:uppercase;color:var(--brown)}
+small:before{content:"";width:44px;height:1px;background:currentColor}
+h1,h2,#about em{font:normal clamp(48px,5.4vw,105px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:30px 0}
+.btn{border:1px solid;padding:0 23px;height:54px;justify-content:center;font-size:14px}
+.btn span{font-size:21px}
+.dark,.btn:hover{background:var(--ink);border-color:var(--ink);color:white}
+.dark:hover{background:#795a42;border-color:#795a42}
+p{font-size:18px;line-height:1.8;max-width:48ch}
+#about em{display:block;font-size:clamp(32px,3.4vw,66px);font-style:italic}
+#preview .art{margin:0}
+#about,#contact{background:#ede5d8}
+#filters{flex-wrap:wrap;margin:40px 0}
+#filters button{border-bottom:1px solid transparent;padding-bottom:7px}
+#filters [aria-pressed=true]{border-color:currentColor;color:var(--brown)}
+#works{columns:3;column-gap:3vw}
+.art{display:block;width:100%;overflow:hidden;margin-bottom:2vw;cursor:zoom-in;animation:rise .7s both}
+.art img{display:block;width:100%;max-height:78vh;object-fit:contain;transition:transform .8s}
+.art:hover img{transform:scale(1.04)}
+#works .art:nth-child(2){margin-top:5vw}
+article{min-height:65vh}
+article:nth-child(even) .art{order:2}
+article .btn{margin-top:32px}
+article.solo{display:block;min-height:0}
+.solo p{max-width:62ch}
+form{display:grid;gap:26px}
+input,textarea,select{display:block;width:100%;font:16px Arial;color:inherit;background:transparent;border:0;border-bottom:1px solid #928574;padding:10px 0;transition:.3s}
+:is(input,textarea,select):focus{outline:none;border-color:black;background:#ffffff32}
+input[hidden],[hidden]{display:none}
+footer{height:auto;padding-block:42px;flex-wrap:wrap;font-size:13px;gap:20px}
+dialog{background:#171613;color:white;border:none;padding:0;max-width:none;max-height:none;width:100%;height:100%}
+body:has(dialog[open]){overflow:hidden}
+.stage{height:calc(100% - 70px);overflow:auto;touch-action:pan-y}
+.stage img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.large{touch-action:auto}
+.large img{width:220%;height:220%;cursor:zoom-out}
+.controls{height:70px;justify-content:center}
+.controls button{padding:12px;font-size:20px}
+.show{animation:rise .9s both}
+@keyframes rise{from{opacity:0;translate:0 26px}}
+@media(max-width:980px){
+#about,#contact,article{grid-template-columns:100%;gap:52px}
+nav{order:3;width:100%;justify-content:space-between;font-size:13px}
+header{flex-wrap:wrap;gap:8px;height:94px;padding-block:10px}
+.signature{font-size:23px}
+section{padding:70px 6%}
+article:nth-child(even) .art{order:0}
+#works{columns:2}
+.btn{font-size:13px;padding:0 12px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*,html{animation:none!important;transition:none!important;scroll-behavior:auto}}#gallery > .btn{width:fit-content;margin:36px auto 0}
+
+#more[hidden]{display:none}

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: zenos-arts
+    runtime: node
+    plan: free
+    buildCommand: node --test test.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24.22.3"
+      - key: ARTIST_EMAIL
+        value: zenos4uu@gmail.com
+      - key: FROM_EMAIL
+        value: onboarding@resend.dev
+      - key: RESEND_API_KEY
+        sync: false
