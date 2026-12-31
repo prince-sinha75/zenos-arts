@@ -1,6 +1,6 @@
 ﻿# Zenos Arts
 
-Planned GitHub Pages address (pending publication) — `https://prince-sinha75.github.io/zenos-arts/`
+**[View the live portfolio](https://prince-sinha75.github.io/zenos-arts/)**
 
 Explore graphite and charcoal portraits, anime and manga illustrations, and custom commissions by Zenos Arts.
 
