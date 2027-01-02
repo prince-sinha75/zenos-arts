@@ -34,3 +34,7 @@ The Node server sends inquiries through Resend. Set `ARTIST_EMAIL`, `FROM_EMAIL`
 
 The server discovers artwork in the category folders under `Art images/`. Update the fallback list in `app.js` when adding images to the static site.
 
+
+For direct delivery, share the deployed Render site URL. It serves the gallery and /inquiry together, so leave inquiry-endpoint empty.
+
+To keep using https://prince-sinha75.github.io/zenos-arts/ instead, set the inquiry-endpoint meta tag in index.html to your actual HTTPS Render URL followed by /inquiry and publish the updated files. Leave the key on Render. With an empty endpoint GitHub Pages uses the email draft fallback.

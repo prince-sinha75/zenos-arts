@@ -40,7 +40,7 @@ export const server=createServer(async(req,res)=>{
  try{
  const path=req.url.split('?')[0]
  const origin=req.headers.origin
- if(path==='/inquiry'&&['http://127.0.0.1:5500','http://localhost:5500'].includes(origin)){
+ if(path==='/inquiry'&&['https://prince-sinha75.github.io','http://127.0.0.1:5500','http://localhost:5500'].includes(origin)){
   res.setHeader('Access-Control-Allow-Origin',origin)
   res.setHeader('Vary','Origin')
   if(req.method==='OPTIONS'){

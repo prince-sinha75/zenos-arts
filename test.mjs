@@ -9,9 +9,9 @@ const send=data=>request(base+'/inquiry',{method:'POST',body:JSON.stringify(data
 try{
  for(const path of ['/','/art','/style.css','/grain.svg','/app.js'])assert.equal((await request(base+path)).status,200)
  assert.equal((await request(base+'/.env')).status,404)
- for(const origin of ['http://localhost:5500','http://127.0.0.1:5500','https://example.org']){
+ for(const origin of ['http://localhost:5500','http://127.0.0.1:5500','https://prince-sinha75.github.io','https://example.org']){
   const preflight=await request(base+'/inquiry',{method:'OPTIONS',headers:{origin}})
-  assert.equal(preflight.headers.get('access-control-allow-origin'),origin.startsWith('http:')?origin:null)
+  assert.equal(preflight.headers.get('access-control-allow-origin'),origin==='https://example.org'?null:origin)
  }
  const data={name:'Test',email:'test@example.org',type:'Other Inquiry',subject:'Test',message:'Hello'}
  delete process.env.RESEND_API_KEY

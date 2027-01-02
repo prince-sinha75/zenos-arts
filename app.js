@@ -104,9 +104,11 @@ if(onPages||location.protocol==='file:')showGallery(fallback)
 else fetch('/art').then(r=>r.json()).then(items=>showGallery(Array.isArray(items)&&items.length?items:fallback),()=>showGallery(fallback))
 const form=$('form'),submit=$('form button'),statusText=$('output')
 const draft=$('#emailDraft')
-if(onPages){
+const hostedEndpoint=$('meta[name="inquiry-endpoint"]')?.content.trim()
+const draftOnly=onPages&&!hostedEndpoint
+if(draftOnly){
  submit.textContent='Open email draft ↗'
- statusText.textContent='Review your message and press Send in your email app.'
+ statusText.textContent='Press Send in your email app or email zenos4uu@gmail.com directly.'
 }
 draft.onclick=()=>{
  const {name,email,subject,type,message}=Object.fromEntries(new FormData(form))
@@ -116,7 +118,7 @@ draft.onclick=()=>{
 form.onsubmit=async e=>{
  e.preventDefault()
  if(submit.disabled)return
- if(onPages){
+ if(draftOnly){
   statusText.textContent='Press Send in your email app. If it did not open, email zenos4uu@gmail.com.'
   draft.click()
   return
@@ -131,8 +133,8 @@ form.onsubmit=async e=>{
   return
  }
  const preview=['http://127.0.0.1:5500','http://localhost:5500'].includes(location.origin)
- const endpoint=preview?'http://127.0.0.1:3000/inquiry':'/inquiry'
- const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form))),signal:AbortSignal.timeout(20000)})
+ const endpoint=preview?'http://127.0.0.1:3000/inquiry':hostedEndpoint||'/inquiry'
+ const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form))),signal:window.AbortSignal?.timeout?.(90000)})
  if(res.status===400||res.status===429){
   statusText.textContent=res.status===400?'Please check your details and fill in every field.':'Please wait a few minutes before trying again.'
   return
