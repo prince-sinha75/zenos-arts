@@ -28,11 +28,11 @@ p{font-size:18px;line-height:1.8;max-width:48ch}
 #filters{flex-wrap:wrap;margin:40px 0}
 #filters button{border-bottom:1px solid transparent;padding-bottom:7px}
 #filters [aria-pressed=true]{border-color:currentColor;color:var(--brown)}
-#works{columns:3;column-gap:3vw}
+#works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:2vw 3vw;margin-bottom:2vw}
 .art{display:block;width:100%;overflow:hidden;margin-bottom:2vw;cursor:zoom-in;animation:rise .7s both}
 .art img{display:block;width:100%;max-height:78vh;object-fit:contain;transition:transform .8s}
 .art:hover img{transform:scale(1.04)}
-#works .art:nth-child(2){margin-top:5vw}
+#works .art{margin:0}
 article{min-height:65vh}
 article:nth-child(even) .art{order:2}
 article .btn{margin-top:32px}
@@ -60,7 +60,7 @@ header{flex-wrap:wrap;gap:8px;height:94px;padding-block:10px}
 .signature{font-size:23px}
 section{padding:70px 6%}
 article:nth-child(even) .art{order:0}
-#works{columns:2}
+#works{grid-template-columns:repeat(2,minmax(0,1fr))}
 .btn{font-size:13px;padding:0 12px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*,html{animation:none!important;transition:none!important;scroll-behavior:auto}}#gallery > .btn{width:fit-content;margin:36px auto 0}
