@@ -94,11 +94,14 @@ function build(items){
 }
 const mainImage={src:'Art%20images/Main%20image.jpeg',alt:'Zenos Arts featured artwork'}
 $('#preview').append(artwork(mainImage,[mainImage]))
-const fallback=[['Realistic','child','Girl'],['Anime','romance','Snowfall'],['Customisation','Boy','jjk']]
+const fallback=[['Realistic','child','Girl','lady'],['Anime','romance','Snowfall','Uata'],['Customisation','Boy','jjk']]
  .flatMap(([folder,...others],category)=>[folder,...others].map(name=>({
   src:'Art%20images/'+folder+'/'+name+'.jpeg',category
  })))
-function showGallery(items){build([...items,mainImage])}
+function showGallery(items){
+ const artworks=items.map(item=>({...item,src:item.src+'?v=20270103'}))
+ build([...artworks,mainImage])
+}
 const onPages=location.hostname.endsWith('.github.io')
 if(onPages||location.protocol==='file:')showGallery(fallback)
 else fetch('/art').then(r=>r.json()).then(items=>showGallery(Array.isArray(items)&&items.length?items:fallback),()=>showGallery(fallback))
