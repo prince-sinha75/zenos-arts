@@ -104,7 +104,7 @@ if(onPages||location.protocol==='file:')showGallery(fallback)
 else fetch('/art').then(r=>r.json()).then(items=>showGallery(Array.isArray(items)&&items.length?items:fallback),()=>showGallery(fallback))
 const form=$('form'),submit=$('form button'),statusText=$('output')
 const draft=$('#emailDraft')
-const hostedEndpoint=$('meta[name="inquiry-endpoint"]')?.content.trim()
+const hostedEndpoint=onPages&&$('meta[name="inquiry-endpoint"]')?.content.trim()
 const draftOnly=onPages&&!hostedEndpoint
 if(draftOnly){
  submit.textContent='Open email draft ↗'
